@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+:push
+branches: [main]
+  workflow_dispatch:
+
+jobs:
+build:
+    runs-on: ubuntu-latest
+steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+with:
+distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: actions/cache@v4
+with:
+path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+
+      - run: chmod +x gradlew
+
+      - run: ./gradlew :app:assembleDebug --no-daemon
+
+      - name: Assert arm64-only
+run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+echo"== lib entries =="
+unzip -l"$APK"| grep'lib/'|| true
+ABIS=$(unzip -l"$APK"| grep -oE'lib/[^/]+/'| cut -d/ -f2 | sort -u)
+echo "ABIs in APK: $ABIS"
+if[ "$ABIS" != "arm64-v8a" ]; then
+echo "::error::APK contains non-arm64 ABIs: $ABIS"
+exit 1
+fi
+echo "OK: arm64-v8a only"
+
+      - uses: actions/upload-artifact@v4
+with:
+name: ailock-arm64-debug
+path: app/build/outputs/apk/debug/app-debug.apk
