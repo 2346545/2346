@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "AILock"
-include(":app")
+include(":app") // 最关键的就是这一句！
