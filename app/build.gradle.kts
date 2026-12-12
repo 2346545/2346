@@ -33,3 +33,5 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.16.3")
 }
+
+implementation("androidx.activity:activity-ktx:1.8.2")
