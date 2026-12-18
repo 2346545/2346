@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_desc">用于判断当前前台应用并增强帧差追踪稳定性。不会读取游戏画面内容。</string>
+</resources>
