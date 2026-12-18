@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.whale.ailock"
     compileSdk = 34
+
     defaultConfig {
         applicationId = "com.android.systemui.permission"
         minSdk = 29
@@ -14,15 +15,18 @@ android {
         versionName = "1.0"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
+
     buildTypes {
         release {
             isMinifyEnabled = false
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
     kotlinOptions { jvmTarget = "17" }
     androidResources { noCompress += "onnx" }
 }
